@@ -1,0 +1,30 @@
+# Runtime & binary files
+runtime/
+extracted/
+pycdc/
+models/
+cache/
+
+# Storage & temp
+storage/
+temp/
+outputs/
+projects/
+logs/
+
+# Scratch disassembly files
+scratch_*_dis.txt
+scratch_*_dis_utf8.txt
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Log files
+*.log
+
+# OS files
+Thumbs.db
+.DS_Store

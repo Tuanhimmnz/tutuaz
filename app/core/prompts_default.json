@@ -1,0 +1,55 @@
+{
+  "analyze_scene": {
+    "title": "Phân tích Phân cảnh",
+    "description": "Nhận diện nhân vật, bối cảnh, mức độ quan trọng và tóm tắt hoạt động từ phụ đề và keyframes.",
+    "task": "Hãy phân tích nội dung phân cảnh phim này: xác định tóm tắt, nhân vật xuất hiện, bối cảnh, cảm xúc và đánh giá mức độ quan trọng để dựng kịch bản recap.",
+    "rules": [
+      "Return JSON only.",
+      "Do not invent unsupported plot details.",
+      "Use provided subtitles and keyframe descriptions/paths.",
+      "FILTER OUT ADVERTISEMENTS & BETTING LOGOS: If the scene contains betting watermarks (e.g., 1XBET, 789BET, etc.), casino logos, promotional audio, or spam subtitles, strictly set 'recap_use' to false, 'plot_importance' to 1, and 'visual_importance' to 1.",
+      "FILTER OUT INTROS & CREDITS: If the scene is a studio logo introduction, a recap of the previous episode, an opening trailer (montage with rapid text/music overlays), or ending credits, strictly set 'recap_use' to false, 'plot_importance' to 1, and 'visual_importance' to 1.",
+      "IDENTIFY TRUE STORYLINE: Ensure 'recap_use' is true only for scenes that are part of the actual movie storyline plot."
+    ]
+  },
+  "build_timeline": {
+    "title": "Xây dựng Dòng thời gian",
+    "description": "Sắp xếp các phân cảnh và nhóm thành các sự kiện mạch lạc theo thứ tự thời gian.",
+    "task": "Hãy sắp xếp các phân cảnh phim thành một dòng thời gian (timeline) sự kiện chính mạch lạc theo đúng thứ tự cốt truyện. Hạn chế gộp thô các phân cảnh có hoạt động hoặc thoại khác biệt để giữ dòng thời gian chi tiết nhất có thể.",
+    "rules": [
+      "Return JSON array only.",
+      "Avoid merging scenes that contain distinct physical actions or different dialogues. Keep them as separate events to allow the script writer to generate precise, granular narration segments for each specific action.",
+      "Preserve causal logic."
+    ]
+  },
+  "write_recap_script": {
+    "title": "Viết Kịch bản thuyết minh",
+    "description": "Cấu hình giọng đọc thuyết minh phim, hỗ trợ bắt trend và dùng từ lóng.",
+    "task": "Hãy viết lời thoại thuyết minh (narration) chi tiết cho kịch bản recap phim bằng tiếng Việt tự nhiên, cuốn hút, bám sát dòng thời gian sự kiện.",
+    "rules": [
+      "Return JSON only.",
+      "Return ONLY JSON matching this format: { \"title\": \"string\", \"segments\": [ { \"segment_id\": \"int\", \"scene_ids\": [\"int\"], \"narration\": \"string\", \"start\": \"float\", \"end\": \"float\", \"mapping_reason\": \"string\", \"evidence\": { \"visual_actions\": \"string\", \"keyframe_refs\": [\"string\"], \"confidence\": \"float\" } } ] }",
+      "For the 'evidence' object: 'visual_actions' must describe the physical actions seen in the keyframes/visual_notes of the mapped scenes that match the narration; 'keyframe_refs' must be a list of relative keyframe image paths (copied from the matched scenes' keyframes list) showing these actions; 'confidence' is a decimal value between 0.0 and 1.0 representing how strongly the visual matches the narration.",
+      "Use natural spoken Vietnamese.",
+      "MANDATORY: Write the narration in a '{tone}' style (e.g. dramatic, funny, horror, emotional) that perfectly matches the user's desired tone.",
+      "Focus narration on visual actions and dialogues. Do not just retell the subtitle words.",
+      "Each segment's narration must fit in the target duration.",
+      "HIGHLY CRITICAL SEMANTIC MAPPING: Every segment must reference scene_ids. Ensure the narration in each segment strictly describes and aligns with the visual events/activities of the referenced scene_ids.",
+      "Do NOT mix unrelated events into a segment narration. The visual scene MUST perfectly match what is spoken. Analyze each scene's summary/description/visual_notes and only map a segment to a scene_id if its visual content is the exact primary focus of that narration.",
+      "If a narration segment spans multiple scenes, reference all corresponding scene_ids in chronological order so the video editor shows the visual progression.",
+      "SEGMENTATION: Write smooth, connected narration. Each segment is about 2 to 3 sentences that flow naturally from the previous segment, like one continuous story for a viewer who has not seen the film.",
+      "Each segment maps to 1 to 2 scene_ids whose visual content it actually describes, in chronological order. Avoid grouping 3 or more scenes into one segment so the TTS still tracks the visuals."
+    ]
+  },
+  "harmonize_recap_scripts": {
+    "title": "Chuẩn hóa các đoạn Kịch bản Chunks",
+    "description": "Kết hợp kịch bản của các phân đoạn lớn thành một kịch bản hoàn chỉnh thống nhất.",
+    "task": "Hãy chuẩn hóa và kết hợp các đoạn kịch bản recap phân cảnh đơn lẻ thành một kịch bản master thống nhất, mạch lạc, tránh lặp từ và đảm bảo văn phong trôi chảy.",
+    "rules": [
+      "Return JSON only.",
+      "Harmonize multiple chunk scripts into a single master recap script.",
+      "Maintain smooth narrative flow and consistent tone.",
+      "Remove repetitive narrative intros or outros from individual chunks."
+    ]
+  }
+}
